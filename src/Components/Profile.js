@@ -1,6 +1,9 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // <-- add this
 
 export default function ProfileInputPage() {
+  const navigate = useNavigate(); // <-- hook for navigation
+
   const [data, setData] = useState({
     name: "",
     position: "",
@@ -21,8 +24,8 @@ export default function ProfileInputPage() {
     height: "e.g., 5'11\"",
     weight: "e.g., 170 lbs",
     forty: "e.g., 4.58s",
-    bio: "Brief personal scouting summary",
-    image: "Optional image URL",
+    bio: "Talk about yourself",
+    image: "Image of yourself (URL)",
   };
 
   const validate = () => {
@@ -48,7 +51,8 @@ export default function ProfileInputPage() {
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length === 0) {
-      alert("Profile submitted successfully!");
+      // alert("Profile submitted successfully!"); // optional
+      navigate("/dashboard", { state: data }); // <-- go to dashboard with data
     }
   };
 
@@ -94,7 +98,7 @@ export default function ProfileInputPage() {
             textAlign: "center",
           }}
         >
-          D3 Football Profile Builder
+          Let me know about you:)
         </h1>
 
         {/* Input Form */}
@@ -115,10 +119,7 @@ export default function ProfileInputPage() {
               "weight",
               "forty",
             ].map((field, i) => (
-              <div
-                key={field}
-                style={{ gridColumn: i === 1 ? "1 / span 1" : undefined }}
-              >
+              <div key={field}>
                 <label>{placeholders[field] || field}</label>
                 {field === "position" ? (
                   <select
@@ -175,7 +176,7 @@ export default function ProfileInputPage() {
               cursor: "pointer",
             }}
           >
-            Submit Profile
+            Search
           </button>
         </form>
 
@@ -222,7 +223,7 @@ export default function ProfileInputPage() {
             </p>
           </div>
           <p style={{ marginTop: "1rem", fontStyle: "italic" }}>
-            {data.bio || "Your personal scouting summary will appear here."}
+            {data.bio || "this is something that they will see"}
           </p>
         </div>
       </div>
